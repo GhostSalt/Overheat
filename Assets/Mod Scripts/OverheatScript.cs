@@ -191,12 +191,14 @@ public class OverheatScript : MonoBehaviour
             case 0:
                 ChosenISA = new MIPS(Bomb, c);
                 break;
-            case 1: default:
+            case 1:
+            default:
                 ChosenISA = new RISC(Bomb, c);
                 break;
         }
 
         Debug.LogFormat("[Overheat #{0}] This module's ISA is {1}. N is {2}.", _moduleID, ChosenISA.ChosenName, ChosenISA.N);
+        Debug.LogFormat("[Overheat #{0}] This sequence of commands will solve the module: {1}.", _moduleID, ChosenISA.Autosolve().Join(", "));
     }
 
     private IEnumerator HandleStrike()
@@ -649,6 +651,10 @@ public class OverheatScript : MonoBehaviour
 
     IEnumerator ProcessTwitchCommand(string command)
     {
+        if (command == "h")
+        {
+            CurrentTemperature = 179; yield break;
+        }
         command = command.ToUpperInvariant();
         var validNums = "0123456789";
         var commandArray = command.Split(' ');
@@ -735,7 +741,6 @@ public class OverheatScript : MonoBehaviour
     {
         while (!WillModuleSolve)
         {
-            Debug.Log(ChosenISA.GetType().ToString());
             var commands = ChosenISA.Autosolve();
             var cmdIx = 0;
             while (cmdIx < commands.Count)
@@ -745,26 +750,32 @@ public class OverheatScript : MonoBehaviour
                 {
                     while (TemperatureVelocity <= 0)
                     {
-                        yield return null;
+                        yield return true;
                         if (CurrentTemperature <= OperableTemperature - 5)
                             goto doneCooling;
                     }
-                    for (int i = 0; i < SecondaryKeyStates.Length; i++)
+                    var validity = SecondaryKeyStates.Select((x, i) => IsCoolantValid(AllCoolants[i]));
+                    if (validity.Any(x => x))
                     {
-                        if (SecondaryKeyStates[i] != IsCoolantValid(AllCoolants[i]))
+                        for (int i = 0; i < SecondaryKeyStates.Length; i++)
                         {
-                            yield return null;
-                            SecondaryKeypad[i].OnInteract();
+                            if (SecondaryKeyStates[i] != IsCoolantValid(AllCoolants[i]))
+                            {
+                                yield return null;
+                                SecondaryKeypad[i].OnInteract();
+                            }
                         }
+                        if (Enumerable.Range(0, SecondaryKeyStates.Length).All(i => SecondaryKeyStates[i] == IsCoolantValid(AllCoolants[i])))
+                            PrimaryKeypad[8].OnInteract();
                     }
-                    if (Enumerable.Range(0, SecondaryKeyStates.Length).All(i => SecondaryKeyStates[i] == IsCoolantValid(AllCoolants[i])))
-                        PrimaryKeypad[8].OnInteract();
+                    else
+                        yield return true;
                 }
                 doneCooling:
                 while (IsProcessingCommands)
                 {
-                    yield return null;
-                    if (CurrentTemperature >= OperableTemperature)
+                    yield return true;
+                    if (CurrentTemperature >= OperableTemperature - 5)
                         goto coolingLabel;
                 }
                 if (CurrentCommandInput.Length > 0)

@@ -21,7 +21,7 @@ public abstract class ISA
 {
     public string ChosenName { get; private set; }
 
-    protected static ISACommand[] Commands { get; private set; }
+    protected ISACommand[] Commands { get; private set; }
 
     public KMBombInfo Bomb { get; private set; }
 

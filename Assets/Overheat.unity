@@ -217,21 +217,6 @@ Prefab:
       propertyPath: m_RootOrder
       value: 2
       objectReference: {fileID: 0}
-    - target: {fileID: 212091354527780464, guid: 2c547254946922f40a64d3f40e66c23c,
-        type: 2}
-      propertyPath: m_Materials.Array.data[0]
-      value: 
-      objectReference: {fileID: 2100000, guid: aa834bf4108268d40af10ee678196b94, type: 2}
-    - target: {fileID: 212280179594108092, guid: 2c547254946922f40a64d3f40e66c23c,
-        type: 2}
-      propertyPath: m_Materials.Array.data[0]
-      value: 
-      objectReference: {fileID: 2100000, guid: aa834bf4108268d40af10ee678196b94, type: 2}
-    - target: {fileID: 212608679685992596, guid: 2c547254946922f40a64d3f40e66c23c,
-        type: 2}
-      propertyPath: m_Materials.Array.data[0]
-      value: 
-      objectReference: {fileID: 2100000, guid: aa834bf4108268d40af10ee678196b94, type: 2}
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 100100000, guid: 2c547254946922f40a64d3f40e66c23c, type: 2}
   m_IsPrefabParent: 0
