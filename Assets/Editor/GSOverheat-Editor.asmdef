@@ -1,0 +1,10 @@
+{
+  "name": "GSOverheat-Editor",
+  "references": [
+    "GSOverheat"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": []
+}
